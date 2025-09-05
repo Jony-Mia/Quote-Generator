@@ -1,35 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect, useState } from "react";
+import { getQuote } from "./API";
 
 function App() {
-  const [count, setCount] = useState(0)
+  let load = Math.round(Math.random() * 30);
+  let [quote, setQoute] = useState([]);
+  let [single, setSingle] = useState([]);
+  let [loading,setLoading]= useState(false || "Loading....");
+  let quoteGenerator = async () => {
+    let data = await getQuote();
+    let text = data.data.quotes.filter((e) => e.id === load);
+
+    setLoading(true);
+    setQoute(data.data.quotes);
+    setSingle(text[0].quote);
+  };
+  useEffect(() => {
+    quoteGenerator();
+  }, []);
+
+  console.log(quote);
+  console.log(loading);
+  
+  console.log(single);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h1>Inpirational Quotes </h1>
+      <p>{loading}</p>
+      <p> {single}</p>
+
+      <button onClick={() => window.location.reload()}>Generate Quotes</button>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
