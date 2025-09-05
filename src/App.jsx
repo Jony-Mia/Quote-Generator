@@ -10,7 +10,7 @@ function App() {
     let data = await getQuote();
     let text = data.data.quotes.filter((e) => e.id === load);
 
-    setLoading(true);
+    setLoading(true || "Loaded");
     setQoute(data.data.quotes);
     setSingle(text[0].quote);
   };
